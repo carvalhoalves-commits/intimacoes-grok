@@ -1,0 +1,16 @@
+Análise da intimação (resultado auxiliar — confira antes de usar)
+
+Tribunal:                 Tribunal de Justiça do Estado da Bahia
+Processo:                 0002468-14.2026.8.05.0000 (dígito verificador CNJ válido)
+Partes:                   autor: Joaquim da Silva Figueiredo; réu: Empresa Fictícia Aurora Ltda.
+Ato:                      Intimação para apresentar contestação
+Providência exigida:      O réu fica intimado a apresentar contestação no prazo de 15 (quinze) dias, nos termos do art. 335 do CPC.
+Prazo legal indicado:     15 dia(s) (art. 335 do CPC)
+
+Disponibilização no DJEN: 2026-03-13
+Publicação/intimação:     2026-03-16
+Início da contagem:       2026-03-17
+Vencimento:               2026-04-07
+Prazo:                    15 dias úteis (15 dia(s) útil(eis) contado(s))
+
+AVISO: Este resultado é apenas um auxílio. O advogado deve conferir o texto da intimação, o prazo aplicável, o calendário do tribunal e eventuais feriados locais antes de qualquer ato ou protocolo.

@@ -1,0 +1,40 @@
+{
+  "extracao": {
+    "tribunal": "Tribunal de Justiça do Distrito Federal e dos Territórios",
+    "numero_processo": "0004680-48.2026.8.07.0001",
+    "numero_processo_valido": true,
+    "partes": [
+      {
+        "polo": "embargante",
+        "nome": "Pedro Álvares de Oliveira Campos"
+      },
+      {
+        "polo": "embargado",
+        "nome": "Companhia Fictícia Lago Azul S.A."
+      }
+    ],
+    "tipo_de_ato": "Intimação do acórdão para oposição de embargos de declaração",
+    "providencia_exigida": "As partes ficam intimadas do acórdão. O prazo para oposição de embargos de declaração é de 5 (cinco) dias, nos termos do art. 1.023 do CPC.",
+    "prazo_em_dias": 5,
+    "base_legal": "art. 1.023 do CPC",
+    "data_disponibilizacao": "2026-12-10",
+    "data_publicacao": null,
+    "avisos": []
+  },
+  "prazo": {
+    "disponibilizacao": "2026-12-10",
+    "publicacao": "2026-12-11",
+    "inicio": "2026-12-14",
+    "vencimento": "2026-12-18",
+    "dias": 5,
+    "dobro": false,
+    "dias_contados": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
+    ]
+  },
+  "erro_prazo": null
+}

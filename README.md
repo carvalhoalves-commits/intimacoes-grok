@@ -1,5 +1,47 @@
 # intimacoes-grok
 
+[![CI](https://github.com/carvalhoalves-commits/intimacoes-grok/actions/workflows/ci.yml/badge.svg)](https://github.com/carvalhoalves-commits/intimacoes-grok/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.9%2B-blue) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) ![Built with Grok](https://img.shields.io/badge/built%20with-Grok%20(xAI)-black)
+
+**Reads Brazilian court notices (DJEN / PJe) with the Grok API, returns structured JSON and computes the procedural deadline.**
+
+### The problem
+A litigation lawyer receives dozens of court notices (*intimações*) a day as unstructured text. For each one, someone must find the case number, the parties, what the court ordered, the deadline and its legal basis, and then count business days correctly. A wrong extraction or a miscounted day is malpractice.
+
+### How Grok is used
+1. The notice text is sent to **Grok (`grok-4.7`) via the xAI Chat Completions API** (`https://api.x.ai/v1/chat/completions`) with `response_format: json_object` and a carefully engineered extraction prompt ([`prompts/extracao.txt`](src/intimacoes_grok/prompts/extracao.txt)) that tells the model never to invent a legal article that is not in the text.
+2. The JSON is **validated locally**: the CNJ case number is checked with the official check-digit algorithm (Res. CNJ 65/2008) and the legal basis is normalized.
+3. The deadline is computed deterministically by [`prazos-cpc`](https://github.com/carvalhoalves-commits/prazos-cpc) (business days, recess, holidays). The LLM extracts; code counts.
+
+Retries on 429/5xx, timeouts, API-key redaction in errors, and a **fully offline mock mode** so anyone can try it without a key.
+
+### Try it in 30 seconds (no API key needed)
+```bash
+git clone https://github.com/carvalhoalves-commits/intimacoes-grok.git && cd intimacoes-grok
+python -m pip install -e ".[dev]"
+intimacoes-grok analisar --offline examples/apelacao-tjsp.txt
+# with a key: export XAI_API_KEY=... && intimacoes-grok analisar examples/apelacao-tjsp.txt
+```
+Sample output (fictitious notice, saved in [`examples/output/`](examples/output/)):
+```text
+Tribunal:                 Tribunal de Justiça do Estado de São Paulo
+Processo:                 0003579-39.2026.8.26.0100 (dígito verificador CNJ válido)
+Ato:                      Intimação da sentença / abertura do prazo de apelação
+Prazo legal indicado:     15 dia(s) (art. 1.003 do CPC)
+Disponibilização no DJEN: 2026-06-22
+Publicação/intimação:     2026-06-23
+Início da contagem:       2026-06-24
+Vencimento:               2026-07-14
+```
+
+### Built with Grok
+Built together with Grok (Grok Bot). The extraction prompt was refined after feedback from **@grok** on X to capture the procedural act and legal basis more precisely.
+
+> The lawyer must always review the result. Full documentation in Portuguese below.
+
+---
+
+## Português
+
 Biblioteca e ferramenta de linha de comando em Python 3 que lê o texto de uma
 intimação ou publicação judicial brasileira (DJEN, DJe, PJe), pede à **API do
 Grok** (xAI) que extraia os dados em JSON estruturado, confere o número do
@@ -15,17 +57,6 @@ fictícios deste repositório.
 calendário do tribunal e os feriados locais devem ser verificados antes de
 qualquer ato ou protocolo.
 
-## English summary
-
-`intimacoes-grok` is a Python 3 library and CLI that takes the text of a
-Brazilian court publication or electronic service (DJEN / PJe), calls the xAI
-Grok API (OpenAI-compatible Chat Completions endpoint) for structured JSON
-extraction, validates the case number with the official CNJ check-digit
-algorithm, and computes the procedural deadline with
-[`prazos-cpc`](https://github.com/carvalhoalves-commits/prazos-cpc) (business
-days, forensic recess and national holidays under the 2015 Code of Civil
-Procedure). It also has a fully offline mock mode for tests. The lawyer remains
-responsible for checking the result before acting.
 
 ## O que extrai
 

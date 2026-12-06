@@ -1,0 +1,50 @@
+{
+  "extracao": {
+    "tribunal": "Tribunal de Justiça do Estado de São Paulo",
+    "numero_processo": "0003579-39.2026.8.26.0100",
+    "numero_processo_valido": true,
+    "partes": [
+      {
+        "polo": "apelante",
+        "nome": "Marina Teixeira das Neves"
+      },
+      {
+        "polo": "apelado",
+        "nome": "Instituto Fictício Horizonte de Saúde Ltda."
+      }
+    ],
+    "tipo_de_ato": "Intimação da sentença / abertura do prazo de apelação",
+    "providencia_exigida": "As partes ficam intimadas da sentença. O prazo para interposição de apelação é de 15 (quinze) dias, nos termos do art. 1.003 do CPC.",
+    "prazo_em_dias": 15,
+    "base_legal": "art. 1.003 do CPC",
+    "data_disponibilizacao": "2026-06-22",
+    "data_publicacao": null,
+    "avisos": []
+  },
+  "prazo": {
+    "disponibilizacao": "2026-06-22",
+    "publicacao": "2026-06-23",
+    "inicio": "2026-06-24",
+    "vencimento": "2026-07-14",
+    "dias": 15,
+    "dobro": false,
+    "dias_contados": [
+      "2026-06-24",
+      "2026-06-25",
+      "2026-06-26",
+      "2026-06-29",
+      "2026-06-30",
+      "2026-07-01",
+      "2026-07-02",
+      "2026-07-03",
+      "2026-07-06",
+      "2026-07-07",
+      "2026-07-08",
+      "2026-07-09",
+      "2026-07-10",
+      "2026-07-13",
+      "2026-07-14"
+    ]
+  },
+  "erro_prazo": null
+}

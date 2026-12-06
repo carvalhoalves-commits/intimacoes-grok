@@ -1,0 +1,50 @@
+{
+  "extracao": {
+    "tribunal": "Tribunal de Justiça do Estado da Bahia",
+    "numero_processo": "0002468-14.2026.8.05.0000",
+    "numero_processo_valido": true,
+    "partes": [
+      {
+        "polo": "autor",
+        "nome": "Joaquim da Silva Figueiredo"
+      },
+      {
+        "polo": "réu",
+        "nome": "Empresa Fictícia Aurora Ltda."
+      }
+    ],
+    "tipo_de_ato": "Intimação para apresentar contestação",
+    "providencia_exigida": "O réu fica intimado a apresentar contestação no prazo de 15 (quinze) dias, nos termos do art. 335 do CPC.",
+    "prazo_em_dias": 15,
+    "base_legal": "art. 335 do CPC",
+    "data_disponibilizacao": "2026-03-13",
+    "data_publicacao": null,
+    "avisos": []
+  },
+  "prazo": {
+    "disponibilizacao": "2026-03-13",
+    "publicacao": "2026-03-16",
+    "inicio": "2026-03-17",
+    "vencimento": "2026-04-07",
+    "dias": 15,
+    "dobro": false,
+    "dias_contados": [
+      "2026-03-17",
+      "2026-03-18",
+      "2026-03-19",
+      "2026-03-20",
+      "2026-03-23",
+      "2026-03-24",
+      "2026-03-25",
+      "2026-03-26",
+      "2026-03-27",
+      "2026-03-30",
+      "2026-03-31",
+      "2026-04-01",
+      "2026-04-02",
+      "2026-04-06",
+      "2026-04-07"
+    ]
+  },
+  "erro_prazo": null
+}
