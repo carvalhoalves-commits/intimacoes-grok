@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intimacoes-grok"
+version = "0.1.0"
+description = "Extrai dados de intimações judiciais com a API do Grok e calcula o prazo pelo CPC/2015."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Rafael Carvalho-Alves" }]
+requires-python = ">=3.9"
+keywords = [
+    "grok",
+    "xai",
+    "legaltech",
+    "direito",
+    "cpc",
+    "intimacao",
+    "djen",
+    "pje",
+    "prazos",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Legal Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "prazos-cpc @ git+https://github.com/carvalhoalves-commits/prazos-cpc.git",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+intimacoes-grok = "intimacoes_grok.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/carvalhoalves-commits/intimacoes-grok"
+Issues = "https://github.com/carvalhoalves-commits/intimacoes-grok/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+intimacoes_grok = ["py.typed", "prompts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

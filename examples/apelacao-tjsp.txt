@@ -1,0 +1,16 @@
+# EXEMPLO FICTÍCIO — não corresponde a processo, parte, advogado ou publicação reais.
+# Todos os nomes, números e datas foram inventados exclusivamente para demonstração.
+
+Diário da Justiça Eletrônico do Estado de São Paulo (simulação)
+Disponibilização: 2026-06-22
+
+Tribunal de Justiça do Estado de São Paulo
+
+Processo nº 0003579-39.2026.8.26.0100
+
+Partes:
+Apelante: Marina Teixeira das Neves
+Apelado: Instituto Fictício Horizonte de Saúde Ltda.
+
+Ato: Intimação da sentença / abertura do prazo de apelação
+Providência: As partes ficam intimadas da sentença. O prazo para interposição de apelação é de 15 (quinze) dias, nos termos do art. 1.003 do CPC.

@@ -1,0 +1,16 @@
+# EXEMPLO FICTÍCIO — não corresponde a processo, parte, advogado ou publicação reais.
+# Todos os nomes, números e datas foram inventados exclusivamente para demonstração.
+
+DJEN — Diário de Justiça Eletrônico Nacional (simulação)
+Disponibilização: 2026-03-13
+
+Tribunal de Justiça do Estado da Bahia
+
+Processo nº 0002468-14.2026.8.05.0000
+
+Partes:
+Autor: Joaquim da Silva Figueiredo
+Réu: Empresa Fictícia Aurora Ltda.
+
+Ato: Intimação para apresentar contestação
+Providência: O réu fica intimado a apresentar contestação no prazo de 15 (quinze) dias, nos termos do art. 335 do CPC.

@@ -1,0 +1,16 @@
+# EXEMPLO FICTÍCIO — não corresponde a processo, parte, advogado ou publicação reais.
+# Todos os nomes, números e datas foram inventados exclusivamente para demonstração.
+
+DJEN — Diário de Justiça Eletrônico Nacional (simulação)
+Disponibilização: 2026-12-10
+
+Tribunal de Justiça do Distrito Federal e dos Territórios
+
+Processo nº 0004680-48.2026.8.07.0001
+
+Partes:
+Embargante: Pedro Álvares de Oliveira Campos
+Embargado: Companhia Fictícia Lago Azul S.A.
+
+Ato: Intimação do acórdão para oposição de embargos de declaração
+Providência: As partes ficam intimadas do acórdão. O prazo para oposição de embargos de declaração é de 5 (cinco) dias, nos termos do art. 1.023 do CPC.
