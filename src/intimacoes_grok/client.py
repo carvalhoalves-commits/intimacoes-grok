@@ -214,7 +214,7 @@ _RE_PRAZO = re.compile(
     re.IGNORECASE | re.DOTALL,
 )
 _RE_ARTIGO = re.compile(
-    r"(art\.?\s*[\d.]+(?:\s*,\s*§\s*\d+º?)?(?:\s+do\s+CPC)?)",
+    r"(art(?:igo|\.)?\s*[\d.]+(?:\s*,?\s*(?:§|par[aá]grafo)\s*\d+º?)?(?:\s*,?\s*(?:do|da)\s+[A-Za-zÇçÁáÉéÍíÓóÚú.]+)?)",
     re.IGNORECASE,
 )
 _RE_CAMPO = re.compile(
@@ -324,10 +324,12 @@ def extrair_heuristicamente(texto: str) -> dict[str, Any]:
     if encontrado_prazo:
         prazo = int(encontrado_prazo.group(1))
 
+    from intimacoes_grok.base_legal import normalizar_base_legal
+
     base = None
     encontrado_art = _RE_ARTIGO.search(texto)
     if encontrado_art:
-        base = re.sub(r"\s+", " ", encontrado_art.group(1)).strip()
+        base = normalizar_base_legal(encontrado_art.group(1))
 
     if tipo is None:
         baixo = texto.lower()

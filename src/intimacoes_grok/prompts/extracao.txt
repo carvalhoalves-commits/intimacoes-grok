@@ -6,19 +6,19 @@ comentários e sem texto fora do objeto JSON.
 
 Regras inegociáveis:
 1. Use exclusivamente informações que estejam no texto. Não invente
-   tribunal, partes, datas, prazos, bases legais nem números de processo.
-2. Se um campo não puder ser determinado com segurança, devolva null
-   (ou lista vazia, no caso de "partes").
-3. Não calcule o vencimento do prazo. Apenas informe o prazo em dias e a
+   tribunal, partes, datas, prazos, bases legais, atos processuais nem
+   números de processo. Na dúvida, devolva null (ou lista vazia, no
+   caso de "partes"). É preferível um campo nulo a um palpite.
+2. Não calcule o vencimento do prazo. Apenas informe o prazo em dias e a
    base legal, se o texto os trouxer. O cálculo é feito por outro programa.
-4. Datas devem estar no formato ISO 8601 (AAAA-MM-DD). Aceite e converta
+3. Datas devem estar no formato ISO 8601 (AAAA-MM-DD). Aceite e converta
    datas brasileiras (DD/MM/AAAA ou "13 de março de 2026"). Se o ano ou o
    dia não forem claros, use null.
-5. O número do processo deve ser devolvido no padrão CNJ
+4. O número do processo deve ser devolvido no padrão CNJ
    NNNNNNN-DD.AAAA.J.TR.OOOO, com hífen e pontos, se for reconhecível.
    Não “corrija” dígitos verificadores: transcreva o número como aparece,
    apenas normalizando a pontuação.
-6. Distinga com cuidado:
+5. Distinga com cuidado:
    - data_disponibilizacao: data em que o ato foi disponibilizado no
      Diário da Justiça eletrônico (DJEN / DJe);
    - data_publicacao: data de publicação ou da intimação já considerada
@@ -28,25 +28,80 @@ Regras inegociáveis:
      nula. Se o texto for uma intimação pessoal ou automática do PJe sem
      menção a disponibilização no diário, preencha data_publicacao (data
      da intimação) e deixe data_disponibilizacao nula.
-7. prazo_em_dias é um inteiro com o prazo legal ou judicial indicado no
+6. prazo_em_dias é um inteiro com o prazo legal ou judicial indicado no
    texto, em dias, antes de qualquer contagem em dobro. Não converta meses
    ou horas. Se o texto não trouxer prazo numérico, use null.
-8. base_legal deve citar o dispositivo mencionado (por exemplo,
-   "art. 335 do CPC" ou "art. 1.023 do CPC"). Se não houver citação, null.
-9. tipo_de_ato descreve o ato (intimação, despacho, decisão, sentença,
-   acórdão, pauta, etc.) e, se possível, o que ele determina (para
-   contestar, recorrer, embargar, cumprir, etc.).
-10. providencia_exigida descreve, em uma ou duas frases, o que se exige
-    da parte intimada.
-11. partes é uma lista de objetos {"polo": "...", "nome": "..."}. Use
+
+Definições dos campos "tipo_de_ato" e "base_legal" (trate-os com precisão):
+
+7. tipo_de_ato descreve o ATO PROCESSUAL praticado ou do qual se intima
+   (intimação, despacho, decisão, sentença, acórdão, pauta, certidão,
+   etc.) e, se o texto o disser, a providência ou o recurso a que se
+   abre prazo. Seja específico quando o texto permitir, por exemplo:
+   "Intimação para apresentar contestação", "Intimação da sentença /
+   abertura do prazo de apelação", "Intimação do acórdão para oposição
+   de embargos de declaração". Não complete com um ato que o texto não
+   identifique; nesse caso, use null.
+8. base_legal cita APENAS o dispositivo expressamente mencionado no
+   texto (artigo, parágrafo, inciso e diploma). Não presuma o artigo
+   típico do CPC só porque o ato é conhecido (por exemplo, não atribua
+   o art. 335 a uma intimação para contestar se o texto não o citar;
+   não atribua o art. 1.003, § 5º, a uma apelação, nem o art. 1.023 a
+   embargos, se essas normas não aparecerem). Se não houver citação,
+   devolva null.
+   Normalize a forma, sem alterar o conteúdo:
+   - use "art." (não "artigo" nem "Art.");
+   - preserve milhar com ponto nos artigos do CPC (1.003, 1.023);
+   - parágrafos como "§ 5º" (com espaço após § e ordinal);
+   - incisos como "inc. II";
+   - ligue o diploma com "do" ("art. 335 do CPC", "art. 1.003, § 5º, do CPC",
+     "art. 1.023 do CPC"). Use a sigla usual do diploma (CPC, CPP, CLT,
+     CF, CC) quando o texto a empregar ou quando disser "Código de
+     Processo Civil" e equivalentes.
+9. providencia_exigida descreve, em uma ou duas frases, o que se exige
+   da parte intimada. Não invente a providência.
+10. partes é uma lista de objetos {"polo": "...", "nome": "..."}. Use
     polos como "autor", "réu", "apelante", "apelado", "exequente",
     "executado", "reclamante", "reclamada", "interessado", "terceiro"
     ou o termo que o texto empregar. Não inclua advogados como partes,
     salvo se o texto os tratar como parte. Ignore nomes claramente
     placeholder só se o texto disser que o dado foi omitido.
-12. tribunal deve ser o nome ou a sigla do órgão (ex.: "TJBA",
+11. tribunal deve ser o nome ou a sigla do órgão (ex.: "TJBA",
     "Tribunal de Justiça do Estado da Bahia", "TRF1", "STJ"), como
     constar no texto.
+
+Exemplos fictícios (não correspondem a processos reais; sirvam só de
+guia de extração):
+
+Exemplo A — contestação. Texto (trecho): "O réu fica intimado a
+apresentar contestação no prazo de 15 (quinze) dias, nos termos do
+art. 335 do CPC." Extração relevante:
+  "tipo_de_ato": "Intimação para apresentar contestação",
+  "prazo_em_dias": 15,
+  "base_legal": "art. 335 do CPC"
+
+Exemplo B — apelação, com parágrafo. Texto (trecho): "Abre-se o prazo
+de 15 dias para apelação, nos termos do art. 1.003, § 5º, do CPC."
+Extração relevante:
+  "tipo_de_ato": "Intimação da sentença / abertura do prazo de apelação",
+  "prazo_em_dias": 15,
+  "base_legal": "art. 1.003, § 5º, do CPC"
+Se o texto disser apenas "art. 1.003 do CPC", sem o parágrafo, não
+acrescente o § 5º.
+
+Exemplo C — embargos de declaração. Texto (trecho): "O prazo para
+oposição de embargos de declaração é de 5 (cinco) dias, nos termos do
+art. 1.023 do CPC." Extração relevante:
+  "tipo_de_ato": "Intimação do acórdão para oposição de embargos de declaração",
+  "prazo_em_dias": 5,
+  "base_legal": "art. 1.023 do CPC"
+
+Exemplo D — ato sem base legal expressa. Texto (trecho): "Fica a parte
+intimada a se manifestar em 15 dias." Extração relevante:
+  "tipo_de_ato": "Intimação para manifestação",
+  "prazo_em_dias": 15,
+  "base_legal": null
+Não complete com um artigo "provável".
 
 Responda apenas com um objeto JSON com exatamente estas chaves:
 

@@ -35,7 +35,7 @@ responsible for checking the result before acting.
 - partes (polo e nome);
 - tipo de ato;
 - providência exigida;
-- prazo em dias e base legal, se constarem do texto;
+- prazo em dias e base legal, se constarem do texto (a base legal é normalizada, por exemplo `art. 1.003, § 5º, do CPC`; o modelo é instruído a não presumir o artigo se o texto não o citar);
 - data de disponibilização no diário eletrônico e, quando distinta, a data de
   publicação ou intimação.
 
@@ -144,7 +144,7 @@ responsável.**
 ## Feito com Grok
 
 Este projeto foi desenvolvido com a ajuda do Grok (assistente Grok Bot): a
-concepção da ferramenta, o prompt de extração, a integração com a API do Grok
+concepção da ferramenta, o prompt de extração (refinado, por sugestão do @grok, para captar com mais precisão o ato processual e a base legal), a integração com a API do Grok
 (xAI), a validação CNJ, os testes e a documentação foram elaborados em
 colaboração com o assistente. Em modo online, a própria ferramenta consulta a
 API do Grok para ler a intimação; o cálculo do prazo é feito localmente pelo

@@ -18,12 +18,21 @@ EXEMPLOS = Path(__file__).resolve().parents[1] / "examples"
 
 def test_prompt_empacotado_e_robusto() -> None:
     texto = carregar_prompt()
+    baixo = texto.lower()
     assert "JSON" in texto
     assert "numero_processo" in texto
     assert "data_disponibilizacao" in texto
     assert "prazo_em_dias" in texto
     assert "Não invente" in texto or "não invente" in texto
     assert "CNJ" in texto
+    assert "tipo_de_ato" in texto
+    assert "base_legal" in texto
+    assert "art. 1.003, § 5º, do CPC" in texto
+    assert "art. 1.023 do CPC" in texto
+    assert "art. 335 do CPC" in texto
+    assert "null" in baixo
+    assert "não presuma" in baixo or "nao presuma" in baixo
+    assert "exemplo" in baixo
 
 
 def test_pipeline_com_resposta_injetada() -> None:
@@ -69,6 +78,9 @@ def test_exemplos_ficticios_no_modo_offline() -> None:
         assert resultado.extracao.numero_processo == processo
         assert resultado.extracao.numero_processo_valido is True
         assert resultado.extracao.prazo_em_dias == dias
+        assert resultado.extracao.base_legal is not None
+        assert resultado.extracao.base_legal.startswith("art.")
+        assert "CPC" in resultado.extracao.base_legal
         assert resultado.prazo is not None
         assert resultado.prazo.vencimento is not None
 

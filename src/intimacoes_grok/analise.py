@@ -13,6 +13,7 @@ from prazos_cpc import ResultadoPrazo, calcular_prazo
 from intimacoes_grok.client import GrokClient
 from intimacoes_grok.cnj import formatar_cnj, validar_cnj
 from intimacoes_grok.modelos import Extracao, Parte
+from intimacoes_grok.base_legal import normalizar_base_legal
 from intimacoes_grok.prompt import carregar_prompt
 
 _CERCA_JSON = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.DOTALL | re.IGNORECASE)
@@ -242,7 +243,7 @@ def _montar_extracao(dados: dict[str, Any]) -> Extracao:
         tipo_de_ato=_parse_texto(dados.get("tipo_de_ato")),
         providencia_exigida=_parse_texto(dados.get("providencia_exigida")),
         prazo_em_dias=_parse_prazo(dados.get("prazo_em_dias")),
-        base_legal=_parse_texto(dados.get("base_legal")),
+        base_legal=normalizar_base_legal(dados.get("base_legal")),
         data_disponibilizacao=data_disp,
         data_publicacao=data_pub,
         avisos=tuple(avisos),
